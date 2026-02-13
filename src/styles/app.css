@@ -1,0 +1,89 @@
+:root {
+  color-scheme: light dark;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f5f6f8;
+}
+
+.app {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.menu-row,
+.toolbar-row {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid #d0d5dd;
+  flex-wrap: wrap;
+  background: #fff;
+}
+
+.toolbar-row button,
+.toolbar-row select,
+.menu-row button {
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 6px 8px;
+}
+
+.editor-shell {
+  padding-top: 10px;
+  background: #eceff4;
+}
+
+.manja-editor {
+  height: calc(100vh - 190px);
+}
+
+.ql-container {
+  background: #fff;
+  max-width: 1000px;
+  margin: 0 auto;
+  min-height: calc(100vh - 230px);
+}
+
+.ql-editor {
+  line-height: var(--line-spacing, 1.5);
+  min-height: calc(100vh - 230px);
+}
+
+.editor-margin-narrow .ql-editor { padding: 0.75in; }
+.editor-margin-normal .ql-editor { padding: 1in; }
+.editor-margin-wide .ql-editor { padding: 1.25in; }
+
+.status-bar {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-top: 1px solid #d0d5dd;
+  background: #fff;
+}
+
+.app.dark {
+  background: #111827;
+  color: #f9fafb;
+}
+
+.app.dark .menu-row,
+.app.dark .toolbar-row,
+.app.dark .status-bar {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.app.dark .toolbar-row button,
+.app.dark .toolbar-row select,
+.app.dark .menu-row button {
+  background: #111827;
+  color: #f9fafb;
+  border-color: #4b5563;
+}

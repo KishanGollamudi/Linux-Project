@@ -1,0 +1,52 @@
+{
+  "name": "manjaword",
+  "version": "1.0.0",
+  "description": "ManjaWord - Offline Microsoft Word-like editor for Manjaro Linux",
+  "main": "electron.js",
+  "author": "ManjaWord Contributors",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && electron .\"",
+    "build": "vite build",
+    "start": "electron .",
+    "lint": "eslint .",
+    "dist": "npm run build && electron-builder --linux AppImage",
+    "package:arch": "makepkg -f --syncdeps --noconfirm"
+  },
+  "dependencies": {
+    "dompurify": "^3.1.6",
+    "docx": "^9.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-quill": "^2.0.0",
+    "sanitize-html": "^2.13.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^9.0.1",
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3",
+    "eslint": "^9.8.0",
+    "wait-on": "^8.0.1",
+    "vite": "^5.4.0"
+  },
+  "build": {
+    "appId": "org.manjaword.desktop",
+    "productName": "ManjaWord",
+    "files": [
+      "dist/**/*",
+      "electron.js",
+      "preload.js",
+      "src/main.js",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Office",
+      "icon": "public/icons"
+    }
+  }
+}

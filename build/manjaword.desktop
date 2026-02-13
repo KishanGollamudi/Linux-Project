@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=ManjaWord
+Comment=Offline word processor for Manjaro Linux
+Exec=manjaword
+Terminal=false
+Type=Application
+Icon=manjaword
+Categories=Office;WordProcessor;
+StartupNotify=true

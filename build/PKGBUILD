@@ -1,0 +1,35 @@
+pkgname=manjaword
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="ManjaWord offline desktop editor"
+arch=('x86_64')
+url="https://github.com/your-org/manjaword"
+license=('MIT')
+depends=('gtk3' 'nss' 'libxss')
+makedepends=('npm')
+source=("${pkgname}-${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  npm install
+  npm run build
+}
+
+package() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+
+  install -dm755 "${pkgdir}/opt/${pkgname}"
+  cp -r dist electron.js preload.js package.json node_modules "${pkgdir}/opt/${pkgname}/"
+
+  install -Dm644 build/manjaword.desktop "${pkgdir}/usr/share/applications/manjaword.desktop"
+  install -Dm644 public/icons/manjaword.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/manjaword.svg"
+
+  install -dm755 "${pkgdir}/usr/bin"
+  cat > "${pkgdir}/usr/bin/manjaword" <<'LAUNCHER'
+#!/bin/sh
+cd /opt/manjaword
+exec /usr/bin/electron /opt/manjaword/electron.js "$@"
+LAUNCHER
+  chmod +x "${pkgdir}/usr/bin/manjaword"
+}
